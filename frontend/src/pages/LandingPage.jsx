@@ -31,7 +31,7 @@ const LandingPage = () => {
         }
         else {
             navigate('/dashboard')
-        } f
+        }
     }
 
     return (

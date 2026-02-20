@@ -1,6 +1,9 @@
 import User from '../models/userModel.js'
 import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
+import { sendWelcomeEmail } from './email/emailHandler.js'
+import "dotenv/config"
+
 
 
 const generateToken = (userId) => {
@@ -49,6 +52,15 @@ export const registeredUser = async (req, res) => {
             email: user.email,
             token: generateToken(user._id)
         })
+
+
+        //todo : send email
+
+        try {
+            await sendWelcomeEmail(email, name, process.env.CLIENT_URL)
+        } catch (error) {
+            console.error("failed to send email")
+        }
 
 
     } catch (error) {
